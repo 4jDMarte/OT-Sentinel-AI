@@ -1,0 +1,21 @@
+{
+  "name": "ot-sentinel-ai",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {
+    "auth": {
+      "appName": "OT Sentinel AI",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 12
+      }
+    }
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
