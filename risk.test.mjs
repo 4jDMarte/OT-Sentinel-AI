@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {riskScore,riskBand,contributors,weights} from '../src/risk.mjs';
+const base={criticality:90,exposure:70,gaps:80,impact:90};
+test('weights sum to one',()=>assert.equal(Object.values(weights).reduce((a,b)=>a+b,0),1));
+test('reference asset is 83',()=>assert.equal(riskScore(base),83));
+test('minimum and maximum',()=>{assert.equal(riskScore({criticality:0,exposure:0,gaps:0,impact:0}),0);assert.equal(riskScore({criticality:100,exposure:100,gaps:100,impact:100}),100)});
+test('threshold boundaries',()=>{assert.equal(riskBand(39),'Low');assert.equal(riskBand(40),'Medium');assert.equal(riskBand(69),'Medium');assert.equal(riskBand(70),'High')});
+test('monotonic score when exposure rises',()=>assert.ok(riskScore({...base,exposure:90})>=riskScore(base)));
+test('contributors reconcile to score',()=>assert.equal(Math.round(contributors(base).reduce((a,c)=>a+c.contribution,0)),riskScore(base)));
+test('reject invalid inputs',()=>{for(const value of [-1,101,NaN,Infinity,'80',undefined])assert.throws(()=>riskScore({...base,gaps:value}),RangeError)});
+test('reject invalid score band',()=>assert.throws(()=>riskBand(101),RangeError));
