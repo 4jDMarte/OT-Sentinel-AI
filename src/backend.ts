@@ -10,12 +10,36 @@ export async function cloudAssets():Promise<CloudAsset[]>{
  const {data,error}=await backend.from('assets').select('id,name,asset_type,zone,criticality,exposure,security_gaps,operational_impact,risk_score').order('risk_score',{ascending:false});
  if(error)throw error;return (data||[]) as CloudAsset[];
 }
-export async function myRole():Promise<AppRole>{
- if(!backend)throw new Error('Amplify backend not configured');
- const session=await backend.auth.getSession();
- const userId=session.data?.user?.id;
- if(!userId)throw new Error('Not signed in');
- const {data,error}=await backend.from('app_memberships').select('role').eq('user_id',userId).maybeSingle();
- if(error)throw error;
- return (data?.role as AppRole|undefined)||'viewer';
+export async function myRole(): Promise<AppRole> {
+  if (!backend) {
+    throw new Error("Amplify backend not configured");
+  }
+
+  // Retrieve the current authenticated session
+  const { data: sessionData, error: sessionError } =
+    await backend.auth.getSession();
+
+  if (sessionError) {
+    throw sessionError;
+  }
+
+  const userId = sessionData?.session?.user?.id;
+
+  if (!userId) {
+    throw new Error("Not signed in");
+  }
+
+  // Retrieve the user's application role
+  const { data: roleData, error: roleError } =
+    await backend
+      .from("app_memberships")
+      .select("role")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+  if (roleError) {
+    throw roleError;
+  }
+
+  return (roleData?.role as AppRole | undefined) || "viewer";
 }
