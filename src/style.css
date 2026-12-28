@@ -1,2 +1,52 @@
 body{font-family:system-ui;background:#f2f6fb;color:#20324b;margin:0}main{max-width:1050px;margin:auto;padding:30px}header,.stats,.details,.table-wrap{background:white;padding:20px;margin:15px 0;border-radius:12px}.stats{display:flex;gap:50px}.stats strong{display:block;font-size:30px}table{width:100%;border-collapse:collapse}td,th{padding:14px;text-align:left;border-bottom:1px solid #ddd}tr{cursor:pointer}button{padding:10px;margin:5px;border-radius:7px}.notice{color:#1766b5}
 .cloud-panel{margin-top:24px;background:#fff;border:1px solid #dbe5f0;border-radius:13px;padding:17px;display:grid;gap:12px}.cloud-controls{display:flex;flex-wrap:wrap;gap:8px}.cloud-controls input{min-width:160px;flex:1;border:1px solid #dce3ed;border-radius:8px;padding:10px}.cloud-panel p{font-size:12px}@media(prefers-color-scheme:dark){.cloud-panel{background:#17243a;border-color:#293a53}.cloud-controls input{background:#1d2b43;color:white;border-color:#3c506e}}
+/* 4jMarte branding */
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.marte-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.hero-brand-name {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.hero-industrial-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 760px) {
+  .hero-brand {
+    gap: 10px;
+  }
+
+  .marte-logo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .hero-brand-name {
+    font-size: 14px;
+  }
+
+  .hero-industrial-image {
+    height: 220px;
+  }
+}
