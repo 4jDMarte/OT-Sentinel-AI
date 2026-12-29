@@ -1,10 +1,11 @@
 /// <reference types="vite/client" />
 
-interface ImportMetaEnv {
-  readonly AMPLIFY_BACKEND_URL: string;
-  readonly AMPLIFY_BACKEND_PUBLISHABLE_KEY: string;
-}
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    outDir: 'dist',
+  },
+});
